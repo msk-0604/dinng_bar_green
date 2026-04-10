@@ -1,8 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f8f4ed;
+  --sand: #efe5d8;
+  --charcoal: #2b2a28;
+  --green-700: #395845;
+  --ink-700: #2f2f2f;
+  --ink-600: #525252;
+  --ink-500: #6a6a6a;
+  --gold: #e3c892;
+  --background: var(--paper);
+  --foreground: var(--ink-700);
 }
 
 @theme inline {
@@ -12,15 +20,36 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), sans-serif;
+}
+
+a {
+  transition: all 0.2s ease;
+}
+
+.section {
+  @apply py-14 md:py-24;
+}
+
+.btn {
+  @apply inline-flex min-h-11 items-center justify-center rounded-full px-5 text-sm font-medium;
+}
+
+.btn-solid {
+  @apply bg-[var(--green-700)] text-white hover:opacity-90;
+}
+
+.btn-outline {
+  @apply border border-black/20 bg-white/80 text-[var(--ink-700)] hover:border-[var(--green-700)] hover:text-[var(--green-700)];
+}
+
+.mobile-cta {
+  @apply inline-flex min-h-11 items-center justify-center rounded-xl bg-white text-xs font-medium text-[var(--ink-700)];
+}
+
+.hamburger-line {
+  @apply block h-0.5 w-5 origin-center bg-[var(--ink-700)] transition;
 }
